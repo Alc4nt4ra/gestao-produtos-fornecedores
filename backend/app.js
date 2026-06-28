@@ -30,7 +30,7 @@ app.get('/fornecedores/:id/produtos', AssociacaoController.listarProdutosDeForne
 
 // Serve o build do React em produção
 app.use(express.static(path.join(__dirname, '../frontend/build')));
-app.get('*', (req, res) => {
+app.get('/{*splat}', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/build', 'index.html'));
 });
 
