@@ -1,0 +1,9 @@
+{
+  "name": "gestao-produtos-fornecedores",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node backend/app.js",
+    "build": "npm run build --prefix frontend",
+    "setup": "npm install --prefix backend && npm install --prefix frontend && npm run build"
+  }
+}

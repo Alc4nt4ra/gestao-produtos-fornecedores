@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 const { sequelize } = require('./models');
 const { ProdutoController, FornecedorController, AssociacaoController } = require('./controllers');
 
@@ -27,10 +28,16 @@ app.post('/desassociar', AssociacaoController.desassociar);
 app.get('/produtos/:id/fornecedores', AssociacaoController.listarFornecedoresDeProduto);
 app.get('/fornecedores/:id/produtos', AssociacaoController.listarProdutosDeFornecedor);
 
-const PORT = 3000;
+// Serve o build do React em produção
+app.use(express.static(path.join(__dirname, '../frontend/build')));
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/build', 'index.html'));
+});
+
+const PORT = process.env.PORT || 3000;
 
 sequelize.sync().then(() => {
   app.listen(PORT, () => {
-    console.log(`Servidor rodando em http://localhost:${PORT}`);
+    console.log(`Servidor rodando na porta ${PORT}`);
   });
 });
